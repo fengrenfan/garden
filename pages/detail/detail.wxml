@@ -5,7 +5,10 @@
   <view class="flower-header">
     <view class="flower-header-bg"></view>
     <view class="flower-header-content">
-      <image class="flower-big-img" src="{{flower.image}}" mode="aspectFill" />
+      <view class="flower-big-img-wrap">
+        <image class="flower-big-img" src="{{flower.image}}" mode="aspectFill" />
+        <text wx:if="{{flower.isNew}}" class="grid-new flower-new-lg">新</text>
+      </view>
       <text class="flower-big-name {{flower.score >= 28 ? 'name-red' : flower.score === 25 ? 'name-orange' : (flower.score === 21 || flower.score === 23) ? 'name-purple' : flower.score === 14 ? 'name-blue' : flower.score === 9 ? 'name-green' : ''}}">{{flower.name}}</text>
       <text class="flower-big-count">{{owners.length}} 人拥有</text>
     </view>

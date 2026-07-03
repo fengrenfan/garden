@@ -4,7 +4,11 @@
 }
 
 .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   padding: 24rpx 24rpx 16rpx;
+  background: #f5f5f5;
 }
 
 .top-title {
@@ -15,9 +19,13 @@
 
 /* 品级筛选 Tab */
 .grade-tabs {
+  position: sticky;
+  top: 84rpx;
+  z-index: 50;
   display: flex;
   padding: 0 24rpx 16rpx;
   gap: 12rpx;
+  background: #f5f5f5;
 }
 
 .grade-tab {
@@ -40,7 +48,11 @@
 
 /* 搜索框 */
 .search-wrap {
+  position: sticky;
+  top: 160rpx;
+  z-index: 50;
   padding: 0 24rpx 16rpx;
+  background: #f5f5f5;
 }
 
 .search-box {
@@ -122,6 +134,20 @@
   color: #fff;
   padding: 4rpx 12rpx;
   border-radius: 12rpx 0 0 0;
+  line-height: 1.4;
+}
+
+/* 新增标签 — 图片左上角 */
+.grid-new {
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  background: #f44336;
+  color: #fff;
+  padding: 2rpx 10rpx;
+  border-radius: 12rpx;
   line-height: 1.4;
 }
 

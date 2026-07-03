@@ -8,8 +8,20 @@ function getFlowerType(name) {
   return type
 }
 
+function getGradeOrder(score) {
+  if (score === 9) return 1
+  if (score === 14) return 2
+  if (score === 21 || score === 23) return 3
+  if (score === 25) return 4
+  return 5
+}
+
 function sortFlowers(flowers) {
   return flowers.slice().sort(function (a, b) {
+    var ga = getGradeOrder(a.score), gb = getGradeOrder(b.score)
+    if (gb !== ga) return gb - ga
+    var anew = a.isNew ? 1 : 0, bnew = b.isNew ? 1 : 0
+    if (bnew !== anew) return bnew - anew
     if (b.score !== a.score) return b.score - a.score
     var ta = getFlowerType(a.name), tb = getFlowerType(b.name)
     if (ta !== tb) return ta < tb ? -1 : 1
@@ -60,7 +72,8 @@ Page({
         image: f.image,
         score: score,
         grade: grade,
-        colorClass: colorClass
+        colorClass: colorClass,
+        isNew: f.isNew
       }
     })
     flowers = sortFlowers(flowers)

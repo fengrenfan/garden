@@ -36,13 +36,32 @@
   background: #fce4ec;
 }
 
+.manage-img-wrap {
+  position: relative;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
 .manage-img {
   width: 88rpx;
   height: 88rpx;
   border-radius: 18rpx;
-  margin-right: 20rpx;
-  flex-shrink: 0;
   background: #f5f5f5;
+  display: block;
+}
+
+/* 新增标签 — 图片左上角 */
+.grid-new {
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+  background: #f44336;
+  color: #fff;
+  padding: 2rpx 8rpx;
+  border-radius: 10rpx;
+  line-height: 1.4;
 }
 
 .manage-info {

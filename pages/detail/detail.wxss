@@ -27,13 +27,31 @@
   height: 100%;
 }
 
+.flower-big-img-wrap {
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
 .flower-big-img {
   width: 160rpx;
   height: 160rpx;
   border-radius: 30rpx;
-  margin-bottom: 16rpx;
   border: 4rpx solid rgba(255,255,255,0.3);
   background: rgba(255,255,255,0.1);
+}
+
+/* 新增标签 — 详情大图 */
+.flower-new-lg {
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: #f44336;
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 14rpx;
+  line-height: 1.4;
 }
 
 .flower-big-name {

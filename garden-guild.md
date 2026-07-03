@@ -257,7 +257,7 @@ garden-guild/
 | 25 | 花宴流芳 | 28 | f25.png |
 | 26 | 花屿闲趣 | 28 | f26.png |
 | 27 | 花漾春山 | 28 | f27.png |
-| 28 | 芳华寻蝶 | 20 | f28.webp |
+| 28 | 芳华寻蝶 | 28 | f28.webp |
 | 29 | 荷月·池光夏梦 | 28 | f29.png |
 | 30 | 菊月·花间飞鸢 | 28 | f30.png |
 | 31 | 葭月·栖舟泛漪 | 28 | f31.png |
@@ -579,7 +579,7 @@ garden-guild/
 **改动文件**：`utils/data.js`、`images/flowers/f1.webp ~ f34.webp`、`images/flowers/f115.webp ~ f284.webp`、`images/flowers/f462.webp`、`app.js`
 
 **实现**：
-- 仙品：替换 f1-f34 图片（png→webp），更新分数（芳华寻蝶 28→20），新增"天下一墨"（no 462, 28 分）
+- 仙品：替换 f1-f34 图片（png→webp），新增"天下一墨"（no 462, 28 分）
 - 珍品：替换 f115-f284 图片（png→webp），更新 4 朵花分数（云锦芍药 23→21、夕岚蔷薇花 23→21、天荷繁星 21→23）
 - `generateFlowers()` 扩展名统一改为 `.webp`（原 f1-f34 用 .png，现全部 .webp）
 - `DATA_VERSION` 升至 10
@@ -624,6 +624,60 @@ garden-guild/
 - 成员列表页徽章加 `catchtap` 事件，点击跳转个人详情页
 - `app.json` 注册新页面
 - `寒冰剑魔`（s2968）标记为已离职
+
+### 第三十一阶段：新增花朵（普品 + 珍品）
+
+**需求**：追加 4 朵新花，暂无图片。
+
+**改动文件**：`utils/data.js`、`app.js`
+
+**实现**：
+- `flowerData` 追加 4 条记录：
+  - no 463：白玉贝壳花（普品，14 分）
+  - no 464：月蓝乱子草（普品，14 分）
+  - no 465：晴粉大花芙蓉（珍品，23 分）
+  - no 466：嫣紫金鱼草（珍品，23 分）
+- 花朵总数从 462 增至 466
+- `DATA_VERSION` 升至 18
+
+### 第三十二阶段：花朵图鉴顶部固定
+
+**需求**：花朵图鉴页面上下滚动时，顶部标题、品级筛选 Tab、搜索框保持固定不动，只滚动下方花朵宫格区域。
+
+**改动文件**：`pages/overview/overview.wxss`、`garden-guild.md`
+
+**实现**：
+- 顶部三个区域均使用 `position: sticky` 固定：
+  - `.top-bar`：`top: 0`，z-index 50
+  - `.grade-tabs`：`top: 84rpx`，z-index 50
+  - `.search-wrap`：`top: 160rpx`，z-index 50
+- 三个区域均添加 `background: #f5f5f5` 防止下方内容穿透
+- 回到顶部按钮保持 `position: fixed`，不受影响
+
+### 第三十三阶段：花朵新增时间 + 新增标识
+
+**需求**：
+1. 花朵数据增加 `createdTime` 属性，代表新增时间
+2. 默认时间为 `2026-02-23 20:35`，花品补充的 6 朵花时间为 `2026-07-01 14:22`
+3. 7 天内新增的花朵在图片右上角显示红底白字"新"标识
+4. 新增花朵排在该品级的最前面
+5. 所有用到花朵图片的地方都要加这个标识
+
+**改动文件**：`utils/data.js`、`app.js`、`pages/overview/*`、`pages/member-detail/*`、`pages/manage/*`、`pages/detail/*`、`garden-guild.md`
+
+**实现**：
+- `flowerData` 所有条目新增 `createdTime` 字段：
+  - 主数据（no 1-461）：`2026-02-23 20:35`
+  - 花品补充 6 朵（no 35、462-466）：`2026-07-01 14:22`
+- `generateFlowers()` 计算 `isNew`：`(now - new Date(createdTime).getTime()) < 7天`
+- 排序逻辑更新：品级 → 新增优先 → 分数降序 → 花类 → 花名。新增花朵排在自己品级的第一位（如 28 分新仙品排在 30 分旧仙品之前）
+- 四个页面均添加红底"新"标识：
+  - 花朵图鉴（overview）：宫格卡片图片左上角
+  - 成员详情（member-detail）：宫格卡片图片左上角
+  - 花朵总览（manage）：列表卡片图片左上角
+  - 花朵详情（detail）：顶部大图左上角
+- CSS：`.grid-new` 红底白字，`position: absolute` 定位在图片左上角（top: 6rpx, left: 6rpx）
+- `DATA_VERSION` 升至 21
 
 ---
 
@@ -679,7 +733,7 @@ garden-guild/
  9分 → #52c518 (绿)
 ```
 
-> 当前 462 朵花包含 30 分、28 分、25 分、23 分、21 分、20 分、14 分、9 分八种。
+> 当前 466 朵花包含 30 分、28 分、25 分、23 分、21 分、14 分、9 分七种。
 
 ---
 
@@ -688,7 +742,7 @@ garden-guild/
 1. 打开微信开发者工具
 2. 导入 `garden-guild` 目录
 3. AppID 可选"测试号"或填入自己的 AppID
-4. 首次启动自动初始化 462 朵花 + 44 个成员的示例数据
+4. 首次启动自动初始化 466 朵花 + 44 个成员的示例数据
 5. 花朵图片在 `images/flowers/`，全部 webp 格式
 6. 后续增加花朵只需在 `data.js` 的 `flowerData` 数组中追加一条 `{ no, name, score }`，并放入对应图片
 6. 数据存储在本地缓存，清除小程序缓存会重置为默认数据

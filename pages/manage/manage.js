@@ -22,11 +22,18 @@ Page({
         name: f.name,
         image: f.image,
         score: f.score,
+        isNew: f.isNew,
         ownerCount: owners.length,
         ownerNames: owners.map(function (m) { return m.name })
       }
     }).sort(function (a, b) {
-      return b.score - a.score
+      function go(s) { if (s === 9) return 1; if (s === 14) return 2; if (s === 21 || s === 23) return 3; if (s === 25) return 4; return 5 }
+      var ga = go(a.score), gb = go(b.score)
+      if (gb !== ga) return gb - ga
+      var anew = a.isNew ? 1 : 0, bnew = b.isNew ? 1 : 0
+      if (bnew !== anew) return bnew - anew
+      if (b.score !== a.score) return b.score - a.score
+      return 0
     })
     this.setData({ flowers: flowers })
   },

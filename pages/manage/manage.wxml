@@ -16,7 +16,10 @@
     <view wx:for="{{flowers}}" wx:key="id" class="manage-card-wrap">
       <!-- 卡片头部（点击展开） -->
       <view class="manage-card" bindtap="toggleExpand" data-id="{{item.id}}">
-        <image class="manage-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
+        <view class="manage-img-wrap">
+          <image class="manage-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
+          <text wx:if="{{item.isNew}}" class="grid-new">新</text>
+        </view>
         <view class="manage-info">
           <view class="manage-name-row">
             <text class="manage-name {{item.score >= 28 ? 'name-red' : item.score === 25 ? 'name-orange' : (item.score === 21 || item.score === 23) ? 'name-purple' : item.score === 14 ? 'name-blue' : item.score === 9 ? 'name-green' : ''}}">{{item.name}}</text>

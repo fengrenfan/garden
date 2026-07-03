@@ -7,7 +7,9 @@
       "Bash(git commit -m ' *)",
       "Bash(git remote *)",
       "Bash(git branch *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(sed -i \"/^  { no:/s/score: \\\\\\([0-9]*\\\\\\) }/score: \\\\1, createdTime: '2026-02-23 20:35' }/\" utils/data.js)",
+      "Bash(sed -i \"/createdTime: '2026-07-01 14:22'/s/score: \\\\\\([0-9]*\\\\\\), createdTime: '2026-02-23 20:35', createdTime: '2026-07-01 14:22'/score: \\\\1, createdTime: '2026-07-01 14:22'/\" utils/data.js)"
     ]
   }
 }

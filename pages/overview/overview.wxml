@@ -38,6 +38,7 @@
       <view class="grid-img-wrap">
         <image class="grid-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
         <text class="grid-score score-{{item.colorClass}}">{{item.score}}</text>
+        <text wx:if="{{item.isNew}}" class="grid-new">新</text>
       </view>
       <view class="grid-info">
         <text class="grid-name {{item.colorClass}}">{{item.name}}</text>
