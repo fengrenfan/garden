@@ -1,0 +1,232 @@
+/* 成员个人详情页 */
+.page {
+  padding-bottom: 60rpx;
+}
+
+/* 成员信息头部 */
+.member-header {
+  position: relative;
+  height: 320rpx;
+  overflow: hidden;
+}
+
+.member-header-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #7C4DFF, #B388FF, #E1BEE7);
+  border-radius: 0 0 60rpx 60rpx;
+}
+
+.member-header-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.member-avatar-lg {
+  width: 96rpx;
+  height: 96rpx;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.member-name-lg {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12rpx;
+}
+
+.member-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.member-role-lg {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.role-president { background: #f9583d; }
+.role-vp { background: #dd7018; }
+.role-director { background: #9f4bcb; }
+.role-elite { background: #4b72cb; }
+.role-member { background: #33bf68; }
+
+.member-count-lg {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.85);
+}
+
+.member-left-lg {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  margin-top: 8rpx;
+}
+
+/* 搜索框 */
+.search-wrap {
+  padding: 24rpx 24rpx 0;
+}
+
+.search-box {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  min-width: 0;
+}
+
+.search-clear {
+  font-size: 28rpx;
+  color: #ccc;
+  padding: 8rpx 4rpx 8rpx 16rpx;
+  flex-shrink: 0;
+}
+
+.search-clear:active {
+  color: #999;
+}
+
+/* 区域标题 */
+.section-bar {
+  padding: 24rpx 24rpx 16rpx;
+}
+
+.section-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+/* 宫格容器 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 16rpx;
+}
+
+/* 单个卡片 — 三等分 */
+.grid-card {
+  width: calc(33.333% - 16rpx);
+  margin: 0 8rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.grid-card:active {
+  transform: scale(0.97);
+}
+
+/* 图片区域 */
+.grid-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+}
+
+.grid-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 分数标签 — 图片右下角 */
+.grid-score {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx 0 0 0;
+  line-height: 1.4;
+}
+
+/* 文字区域 */
+.grid-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 12rpx 12rpx;
+}
+
+.grid-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.grid-grade {
+  font-size: 20rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+}
+
+/* 颜色 — 文字 */
+.c-red { color: #f0202e; }
+.c-orange { color: #f58d17; }
+.c-purple { color: #7825d1; }
+.c-blue { color: #428eff; }
+.c-green { color: #52c518; }
+
+/* 颜色 — 分数标签背景 */
+.score-c-red { background: #f0202e; color: #fff; }
+.score-c-orange { background: #f58d17; color: #fff; }
+.score-c-purple { background: #7825d1; color: #fff; }
+.score-c-blue { background: #428eff; color: #fff; }
+.score-c-green { background: #52c518; color: #fff; }
+
+/* 图片容器背景色 */
+.bg-red { background: #fef1f0 !important; }
+.bg-orange { background: #fef7e6 !important; }
+.bg-purple { background: #f9f0ff !important; }
+.bg-blue { background: #e7f7ff !important; }
+.bg-green { background: #f6ffed !important; }
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}

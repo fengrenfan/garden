@@ -1,0 +1,291 @@
+/* 工会成员页 */
+.page {
+  padding-bottom: 180rpx;
+}
+
+.header {
+  position: relative;
+  height: 260rpx;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #7C4DFF, #B388FF, #E1BEE7);
+  border-radius: 0 0 60rpx 60rpx;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.header-emoji {
+  font-size: 56rpx;
+  margin-bottom: 6rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 4rpx;
+}
+
+.header-sub {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.85);
+  margin-top: 6rpx;
+}
+
+/* 搜索框 */
+.search-wrap {
+  padding: 24rpx 24rpx 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+/* 成员列表 */
+.member-list {
+  padding: 24rpx 24rpx 0;
+}
+
+.member-card-wrap {
+  margin-bottom: 16rpx;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.member-card:active {
+  background: #f3e5f5;
+}
+
+.member-rank {
+  width: 56rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #aaa;
+  margin-right: 12rpx;
+}
+
+.rank-top {
+  font-size: 38rpx;
+}
+
+.member-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #ede7f6, #d1c4e9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 职位标签 */
+.member-role {
+  display: inline-block;
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  margin-left: 12rpx;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.role-president {
+  background: #f9583d;
+}
+
+.role-vp {
+  background: #dd7018;
+}
+
+.role-director {
+  background: #9f4bcb;
+}
+
+.role-elite {
+  background: #4b72cb;
+}
+
+.role-member {
+  background: #33bf68;
+}
+
+/* 离职成员 */
+.member-inactive .member-card {
+  opacity: 0.5;
+}
+
+.member-inactive .member-name {
+  color: #999;
+}
+
+.member-left-text {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.member-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #ede7f6, #d1c4e9);
+  border-radius: 18rpx;
+  padding: 10rpx 20rpx;
+  min-width: 70rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.badge-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #512DA8;
+  line-height: 1.2;
+}
+
+.badge-label {
+  font-size: 20rpx;
+  color: #7C4DFF;
+}
+
+/* 展开箭头 */
+.expand-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+  margin-left: 8rpx;
+  transition: transform 0.25s;
+  transform: rotate(90deg);
+}
+
+.expand-up {
+  transform: rotate(270deg);
+}
+
+/* 展开区域 */
+.flower-expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: #fff;
+  border-radius: 0 0 24rpx 24rpx;
+  margin-top: -8rpx;
+}
+
+.expand-show {
+  max-height: 2000rpx;
+  padding: 0 24rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+/* 花朵标签 */
+.flower-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding-top: 16rpx;
+}
+
+.flower-tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.tag-red {
+  background: #fff0f0;
+  color: #f0202e;
+  border: 1rpx solid #fcd4d4;
+}
+
+.tag-orange {
+  background: #fff8f0;
+  color: #f58d17;
+  border: 1rpx solid #fde0c0;
+}
+
+.tag-purple {
+  background: #f5f0ff;
+  color: #7825d1;
+  border: 1rpx solid #dcc8f8;
+}
+
+.tag-blue {
+  background: #f0f6ff;
+  color: #428eff;
+  border: 1rpx solid #c8ddf8;
+}
+
+.tag-green {
+  background: #f0fff0;
+  color: #52c518;
+  border: 1rpx solid #c8f0c8;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-state .emoji {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}

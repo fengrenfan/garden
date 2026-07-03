@@ -1,0 +1,84 @@
+<!-- 首页 — 花朵列表 -->
+<view class="page">
+
+  <!-- 顶部标题区 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="header-emoji">🌸</text>
+      <text class="header-title">花园世界工会</text>
+      <view class="header-sub header-link" bindtap="goToMembers">工会成员 · 共 {{totalMembers}} 人 ›</view>
+      <view class="header-sub header-link" bindtap="goToOverview">花朵图鉴 · 共 {{totalFlowers}} 种 ›</view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索花朵..." value="{{searchKey}}" bindinput="onSearch" />
+      <text wx:if="{{searchKey}}" class="search-clear" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 分页器（顶部） -->
+  <view wx:if="{{totalPages > 1}}" class="pagination">
+    <view class="page-btn {{currentPage <= 1 ? 'page-disabled' : ''}}" bindtap="prevPage">‹ 上一页</view>
+    <view class="page-info">
+      <input class="page-input" type="number" value="{{currentPage}}" bindinput="onPageInput" bindconfirm="onPageConfirm" />
+      <text class="page-sep"> / {{totalPages}}</text>
+    </view>
+    <view class="page-btn {{currentPage >= totalPages ? 'page-disabled' : ''}}" bindtap="nextPage">下一页 ›</view>
+  </view>
+
+  <!-- 花朵卡片列表 -->
+  <view wx:if="{{pageFlowers.length === 0}}" class="empty-state">
+    <text class="emoji">🌱</text>
+    <text>暂无花朵数据</text>
+  </view>
+
+  <view class="flower-list">
+    <view
+      wx:for="{{pageFlowers}}"
+      wx:key="id"
+      class="flower-card"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <!-- 花朵图片 -->
+      <image class="flower-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
+
+      <!-- 右侧信息 -->
+      <view class="flower-body">
+        <view class="flower-name-row">
+          <text class="flower-name {{item.score >= 28 ? 'name-red' : item.score === 25 ? 'name-orange' : (item.score === 21 || item.score === 23) ? 'name-purple' : item.score === 14 ? 'name-blue' : item.score === 9 ? 'name-green' : ''}}">{{item.name}}</text>
+          <text class="flower-score {{item.score >= 28 ? 'name-red' : item.score === 25 ? 'name-orange' : (item.score === 21 || item.score === 23) ? 'name-purple' : item.score === 14 ? 'name-blue' : item.score === 9 ? 'name-green' : ''}}">{{item.score}}分</text>
+        </view>
+        <view class="owner-tags" wx:if="{{item.ownerNames.length > 0}}">
+          <text
+            wx:for="{{item.ownerNames}}"
+            wx:key="*this"
+            wx:for-item="oname"
+            class="owner-tag"
+          >{{oname}}</text>
+        </view>
+        <text wx:else class="owner-empty-text">暂无成员拥有</text>
+      </view>
+
+      <!-- 右侧：人数标签（可点击进详情） -->
+      <view class="flower-badge-col" data-id="{{item.id}}" catchtap="goToDetail">
+        <view class="badge-wrap">
+          <text class="badge-num">{{item.ownerCount}}</text>
+          <text class="badge-label">人拥有</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer">
+   <!-- <button class="reset-btn" bindtap="onResetData">重置示例数据</button>-->
+  </view>
+
+</view>

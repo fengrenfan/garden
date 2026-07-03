@@ -1,0 +1,68 @@
+<!-- 花朵总览 — 宫格布局 -->
+<view class="page">
+
+  <!-- 顶部 -->
+  <view class="top-bar">
+    <text class="top-title" bindtap="showGradeModal">🌸 花朵图鉴 · 共 {{allFlowers.length}} 种 ›</text>
+  </view>
+
+  <!-- 品级筛选 Tab -->
+  <view class="grade-tabs">
+    <view
+      wx:for="{{gradeTabs}}"
+      wx:key="key"
+      class="grade-tab {{activeGrade === item.key ? 'grade-tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchGrade"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索花名或分数..." value="{{searchKey}}" bindinput="onSearch" />
+      <text wx:if="{{searchKey}}" class="search-clear" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 宫格列表 -->
+  <view class="grid">
+    <view
+      wx:for="{{flowers}}"
+      wx:key="id"
+      class="grid-card"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <view class="grid-img-wrap">
+        <image class="grid-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
+        <text class="grid-score score-{{item.colorClass}}">{{item.score}}</text>
+      </view>
+      <view class="grid-info">
+        <text class="grid-name {{item.colorClass}}">{{item.name}}</text>
+        <text class="grid-grade {{item.colorClass}}">{{item.grade}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 品级弹窗 -->
+  <view wx:if="{{showGradeModal}}" class="modal-mask" bindtap="hideGradeModal">
+    <view class="modal-box" catchtap="">
+      <view class="modal-title">花朵品级统计</view>
+      <view class="modal-list">
+        <view wx:for="{{gradeList}}" wx:key="name" class="modal-row">
+          <text class="modal-grade {{item.color}}">{{item.name}}</text>
+          <text class="modal-label">（{{item.label}}）</text>
+          <text class="modal-count">{{item.count}} 种花</text>
+        </view>
+      </view>
+      <view class="modal-total">合计 {{allFlowers.length}} 种</view>
+      <view class="modal-close" bindtap="hideGradeModal">关闭</view>
+    </view>
+  </view>
+
+  <!-- 回到顶部按钮 -->
+  <view wx:if="{{showBackTop}}" class="back-top" bindtap="scrollToTop">↑</view>
+
+</view>

@@ -1,0 +1,50 @@
+<!-- 花朵详情页 — 拥有该花的成员列表 -->
+<view class="page" wx:if="{{flower}}">
+
+  <!-- 顶部花朵信息 -->
+  <view class="flower-header">
+    <view class="flower-header-bg"></view>
+    <view class="flower-header-content">
+      <image class="flower-big-img" src="{{flower.image}}" mode="aspectFill" />
+      <text class="flower-big-name {{flower.score >= 28 ? 'name-red' : flower.score === 25 ? 'name-orange' : (flower.score === 21 || flower.score === 23) ? 'name-purple' : flower.score === 14 ? 'name-blue' : flower.score === 9 ? 'name-green' : ''}}">{{flower.name}}</text>
+      <text class="flower-big-count">{{owners.length}} 人拥有</text>
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="section-title">
+    <text>👥 拥有此花的成员</text>
+  </view>
+
+  <view wx:if="{{owners.length === 0}}" class="empty-state">
+    <text class="emoji">🙍</text>
+    <text>暂无成员拥有此花</text>
+  </view>
+
+  <view class="owner-list">
+    <view wx:for="{{owners}}" wx:key="id" class="owner-card-wrap {{!item.active ? 'owner-inactive' : ''}}">
+      <view class="owner-card" bindtap="toggleExpand" data-id="{{item.id}}">
+        <view class="owner-avatar">🧑</view>
+        <view class="owner-info">
+          <text class="owner-name">{{item.name}}</text>
+          <text class="owner-role role-{{item.roleClass}}">{{item.role}}</text>
+          <text class="owner-meta">拥有 {{item.flowers.length}} 种花</text>
+          <text wx:if="{{!item.active}}" class="owner-left-text">已离开工会</text>
+        </view>
+        <text class="expand-arrow {{expandedId === item.id ? 'expand-up' : ''}}">›</text>
+      </view>
+      <view class="owner-expand {{expandedId === item.id ? 'expand-show' : ''}}">
+        <view wx:if="{{item.flowers.length > 0}}" class="owner-flower-tags">
+          <text
+            wx:for="{{item.flowers}}"
+            wx:key="id"
+            wx:for-item="f"
+            class="flower-tag {{f.score >= 28 ? 'tag-red' : f.score === 25 ? 'tag-orange' : (f.score === 21 || f.score === 23) ? 'tag-purple' : f.score === 14 ? 'tag-blue' : f.score === 9 ? 'tag-green' : ''}}"
+          >{{f.name}}</text>
+        </view>
+        <text wx:else class="owner-empty-text">暂无花朵</text>
+      </view>
+    </view>
+  </view>
+
+</view>

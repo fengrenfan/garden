@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/overview/overview",
+    "pages/manage/manage",
+    "pages/members/members",
+    "pages/member-detail/member-detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#E91E63",
+    "navigationBarTitleText": "花园世界工会",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fce4ec"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999",
+    "selectedColor": "#E91E63",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/overview/overview",
+        "text": "花朵图鉴"
+      },
+      {
+        "pagePath": "pages/members/members",
+        "text": "工会成员"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

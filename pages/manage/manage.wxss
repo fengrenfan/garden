@@ -1,0 +1,174 @@
+/* 花朵总览页样式 */
+.page {
+  padding-bottom: 140rpx;
+}
+
+/* 顶部 */
+.top-bar {
+  padding: 24rpx 24rpx 12rpx;
+}
+
+.top-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+/* 花朵列表 */
+.manage-list {
+  padding: 0 24rpx;
+}
+
+.manage-card-wrap {
+  margin-bottom: 16rpx;
+}
+
+.manage-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.manage-card:active {
+  background: #fce4ec;
+}
+
+.manage-img {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 18rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background: #f5f5f5;
+}
+
+.manage-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.manage-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.manage-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.manage-score {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-left: 10rpx;
+}
+
+.name-red { color: #f0202e; }
+.name-orange { color: #f58d17; }
+.name-purple { color: #7825d1; }
+.name-blue { color: #428eff; }
+.name-green { color: #52c518; }
+
+/* 图片容器背景色 */
+.bg-red { background: #fef1f0 !important; }
+.bg-orange { background: #fef7e6 !important; }
+.bg-purple { background: #f9f0ff !important; }
+.bg-blue { background: #e7f7ff !important; }
+.bg-green { background: #f6ffed !important; }
+
+/* 右侧人数 */
+.manage-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  border-radius: 18rpx;
+  padding: 10rpx 20rpx;
+  min-width: 70rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.manage-badge-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #C2185B;
+  line-height: 1.2;
+}
+
+.manage-badge-label {
+  font-size: 20rpx;
+  color: #E91E63;
+}
+
+/* 展开箭头 */
+.expand-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+  margin-left: 8rpx;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+  transform: rotate(90deg);
+}
+
+.expand-up {
+  transform: rotate(270deg);
+}
+
+/* 展开区域 */
+.owner-expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: #fff;
+  border-radius: 0 0 24rpx 24rpx;
+  margin-top: -8rpx;
+}
+
+.expand-show {
+  max-height: 2000rpx;
+  padding: 0 24rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+/* 成员名字标签 */
+.owner-name-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding-top: 16rpx;
+}
+
+.owner-name-tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+  background: #f5f5f5;
+  color: #666;
+  border: 1rpx solid #e8e8e8;
+}
+
+.owner-empty-text {
+  font-size: 24rpx;
+  color: #ccc;
+  padding-top: 16rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-state .emoji {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}

@@ -1,0 +1,57 @@
+<!-- 成员个人详情 — 花朵宫格 -->
+<view class="page" wx:if="{{member}}">
+
+  <!-- 成员信息头部 -->
+  <view class="member-header">
+    <view class="member-header-bg"></view>
+    <view class="member-header-content">
+      <view class="member-avatar-lg">🧑</view>
+      <text class="member-name-lg">{{member.name}}</text>
+      <view class="member-meta-row">
+        <text class="member-role-lg role-{{member.roleClass}}">{{member.role}}</text>
+        <text class="member-count-lg">共 {{member.flowerCount}} 朵花</text>
+      </view>
+      <text wx:if="{{!member.active}}" class="member-left-lg">已离开工会</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索花名或分数..." value="{{searchKey}}" bindinput="onSearch" />
+      <text wx:if="{{searchKey}}" class="search-clear" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 花朵数量 -->
+  <view class="section-bar">
+    <text class="section-text">🌸 花朵 · 共 {{flowers.length}} 种</text>
+  </view>
+
+  <!-- 宫格列表 -->
+  <view class="grid">
+    <view
+      wx:for="{{flowers}}"
+      wx:key="id"
+      class="grid-card"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <view class="grid-img-wrap">
+        <image class="grid-img {{item.score >= 28 ? 'bg-red' : item.score === 25 ? 'bg-orange' : (item.score === 21 || item.score === 23) ? 'bg-purple' : item.score === 14 ? 'bg-blue' : item.score === 9 ? 'bg-green' : ''}}" src="{{item.image}}" mode="aspectFill" />
+        <text class="grid-score score-{{item.colorClass}}">{{item.score}}</text>
+      </view>
+      <view class="grid-info">
+        <text class="grid-name {{item.colorClass}}">{{item.name}}</text>
+        <text class="grid-grade {{item.colorClass}}">{{item.grade}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{flowers.length === 0 && searchKey}}" class="empty-state">
+    <text>未找到匹配的花朵</text>
+  </view>
+
+</view>

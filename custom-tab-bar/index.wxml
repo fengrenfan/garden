@@ -1,0 +1,12 @@
+<cover-view class="tab-bar">
+  <cover-view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab-item {{selected === index ? 'tab-active' : ''}}"
+    bindtap="switchTab"
+    data-index="{{index}}"
+  >
+    <cover-view class="tab-icon">{{item.icon}}</cover-view>
+    <cover-view class="tab-text">{{item.text}}</cover-view>
+  </cover-view>
+</cover-view>

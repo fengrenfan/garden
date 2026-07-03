@@ -1,0 +1,65 @@
+<!-- 工会成员列表 -->
+<view class="page">
+
+  <!-- 顶部 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="header-emoji">👥</text>
+      <text class="header-title">工会成员</text>
+      <text class="header-sub">共 {{members.length}} 人</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索成员..." value="{{searchKey}}" bindinput="onSearch" />
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view wx:if="{{members.length === 0}}" class="empty-state">
+    <text class="emoji">👥</text>
+    <text>暂无成员</text>
+  </view>
+
+  <view class="member-list">
+    <view wx:for="{{members}}" wx:key="id" class="member-card-wrap {{!item.active ? 'member-inactive' : ''}}">
+      <!-- 卡片头部（点击展开） -->
+      <view class="member-card" bindtap="toggleExpand" data-id="{{item.id}}">
+        <view class="member-rank {{index < 3 ? 'rank-top' : ''}}">
+          <text wx:if="{{index === 0}}">🥇</text>
+          <text wx:elif="{{index === 1}}">🥈</text>
+          <text wx:elif="{{index === 2}}">🥉</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+        <view class="member-avatar">🧑</view>
+        <view class="member-info">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-role role-{{item.roleClass}}">{{item.role}}</text>
+          <text wx:if="{{!item.active}}" class="member-left-text">已离开工会</text>
+        </view>
+        <view class="member-badge" catchtap="goToMemberDetail" data-id="{{item.id}}">
+          <text class="badge-num">{{item.flowerCount}}</text>
+          <text class="badge-label">朵花</text>
+        </view>
+        <text class="expand-arrow {{expandedId === item.id ? 'expand-up' : ''}}">›</text>
+      </view>
+
+      <!-- 展开区域：花朵列表 -->
+      <view class="flower-expand {{expandedId === item.id ? 'expand-show' : ''}}">
+        <view class="flower-tags">
+          <text
+            wx:for="{{item.flowers}}"
+            wx:key="id"
+            wx:for-item="f"
+            class="flower-tag {{f.score >= 28 ? 'tag-red' : f.score === 25 ? 'tag-orange' : (f.score === 21 || f.score === 23) ? 'tag-purple' : f.score === 14 ? 'tag-blue' : f.score === 9 ? 'tag-green' : ''}}"
+          >{{f.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>
