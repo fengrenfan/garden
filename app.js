@@ -2,7 +2,7 @@ App({
   onLaunch() {
     var dataUtil = require('./utils/data')
     // 数据版本号，更新数据结构时递增
-    var DATA_VERSION = 16
+    var DATA_VERSION = 17
     var savedVersion = wx.getStorageSync('data_version') || 0
     if (savedVersion < DATA_VERSION) {
       dataUtil.resetData()
